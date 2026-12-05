@@ -3,43 +3,26 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
-    public GameObject container;
-
-    // Penanda apakah game sudah over (diatur oleh GameController)
+    public GameObject container;       // root PausePanel
+    public string mainMenuSceneName = "SampleScene"; // SEMENTARA; ganti "MainMenu" setelah §8
     public static bool isGameOver = false;
     private bool isPaused = false;
 
     void Awake()
     {
-        // Reset semua kondisi setiap game dimulai
         Time.timeScale = 1f;
         isGameOver = false;
         isPaused = false;
-
-        if (container != null)
-        {
-            container.SetActive(false);
-        }
+        if (container != null) container.SetActive(false);
     }
 
     void Update()
     {
-        // Jika sudah mati, ESC tidak berfungsi sama sekali
-        if (isGameOver)
-        {
-            return;
-        }
-
+        if (isGameOver) return;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (isPaused)
-            {
-                ResumeButton();
-            }
-            else
-            {
-                PauseGame();
-            }
+            if (isPaused) ResumeButton();
+            else PauseGame();
         }
     }
 
@@ -60,7 +43,7 @@ public class PauseMenu : MonoBehaviour
     public void MainMenuButton()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 
     public void ExitButton()
