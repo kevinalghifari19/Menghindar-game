@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public float movementSpeed = 10f;
-    public GameObject explosionPrefab; // isi dengan prefab ExplosionVFX (§4)
+    public GameObject explosionPrefab;
 
     public event Action playerDied;
 
@@ -25,8 +25,7 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         col = GetComponent<Collider2D>();
 
-        // Batas layar otomatis mengikuti kamera (tidak perlu objek dinding)
-        Camera cam = Camera.main;
+        Camera cam = Camera.main;        // batas layar otomatis ngikut kamera
         float halfWidth = cam.orthographicSize * cam.aspect;
         float ext = col.bounds.extents.x;
         minX = -halfWidth + ext;
@@ -41,12 +40,10 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) horizontalInput = -1f;
         else if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) horizontalInput = 1f;
 
-        // Sprite default hadap kanan -> flipX saat ke kiri
-        if (horizontalInput < 0) spriteRenderer.flipX = true;
+        if (horizontalInput < 0) spriteRenderer.flipX = true;        // Sprite default hadap kanan -> flipX waktu ke kiri
         else if (horizontalInput > 0) spriteRenderer.flipX = false;
 
-        // Penggerak animasi idle <-> run
-        if (animator != null) animator.SetBool(IsRunning, horizontalInput != 0f);
+        if (animator != null) animator.SetBool(IsRunning, horizontalInput != 0f);        // Penggerak animasi idle <-> run
     }
 
     void FixedUpdate()
@@ -54,8 +51,8 @@ public class PlayerController : MonoBehaviour
         if (isDead) return;
         rb.linearVelocity = new Vector2(horizontalInput * movementSpeed, rb.linearVelocity.y);
 
-        // Clamp posisi supaya tidak tembus layar
-        Vector2 pos = rb.position;
+        Vector2 pos = rb.position;          // clamp posisi supaya nggak tembus layar
+
         pos.x = Mathf.Clamp(pos.x, minX, maxX);
         rb.position = pos;
     }

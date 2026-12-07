@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     public GameObject container;       // root PausePanel
-    public string mainMenuSceneName = "SampleScene"; // SEMENTARA; ganti "MainMenu" setelah §8
+    public string mainMenuSceneName = "MainMenu"; 
     public static bool isGameOver = false;
     private bool isPaused = false;
 
@@ -40,11 +40,10 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-   public void MainMenuButton()
+    public void MainMenuButton()
     {
-        Time.timeScale = 1f;
         if (SceneTransition.Instance != null) SceneTransition.Instance.LoadScene(mainMenuSceneName);
-        else SceneManager.LoadScene(mainMenuSceneName);
+        else { Time.timeScale = 1f; SceneManager.LoadScene(mainMenuSceneName); }
     }
 
 }

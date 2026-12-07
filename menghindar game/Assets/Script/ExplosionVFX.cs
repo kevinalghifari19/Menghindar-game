@@ -7,8 +7,7 @@ public class ExplosionVFX : MonoBehaviour
 
     void Start()
     {
-        // Hancurkan diri sendiri tepat setelah animasi selesai
-        Animator anim = GetComponent<Animator>();
+        Animator anim = GetComponent<Animator>();   // Hancurkan diri sendiri tepat setelah animasi selesai
         if (anim != null)
         {
             AnimatorClipInfo[] info = anim.GetCurrentAnimatorClipInfo(0);

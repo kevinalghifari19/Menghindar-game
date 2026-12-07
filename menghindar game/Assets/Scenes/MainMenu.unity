@@ -610,7 +610,7 @@ MonoBehaviour:
   hoverScale: 1.1
   pressScale: 0.9
   pressColor: {r: 0.40392157, g: 0.40392157, b: 0.40392157, a: 1}
-  smooth: 100
+  smooth: 150
 --- !u!114 &915550948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -758,7 +758,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d311aae6259b6a842af4bb9dd1f2dd5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
-  fadeDuration: 0.3
+  fadeDuration: 0.4
 --- !u!4 &1593268540
 Transform:
   m_ObjectHideFlags: 0
@@ -924,7 +924,7 @@ MonoBehaviour:
   hoverScale: 1.1
   pressScale: 0.9
   pressColor: {r: 0.40392157, g: 0.40392157, b: 0.40392157, a: 1}
-  smooth: 100
+  smooth: 150
 --- !u!114 &1659996566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -981,11 +981,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da4c13c47d1255d4aae1f9d24a191882, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
-  bgmClip: {fileID: 0}
-  explosionClip: {fileID: 0}
-  clickClip: {fileID: 0}
-  bgmVolume: 0.4
-  sfxVolume: 0.8
+  bgmClip: {fileID: 8300000, guid: 7ebde049ceb7cd044bf918c2d3327f89, type: 3}
+  explosionClip: {fileID: 8300000, guid: ca8c79cb2b4f2034185d87106b022cdd, type: 3}
+  clickClip: {fileID: 8300000, guid: 577ade0fca399c34f89121bda0c38132, type: 3}
+  gameOverClip: {fileID: 8300000, guid: 4cb9c103955b35442b5d55fcc7362d50, type: 3}
+  bgmVolume: 0.5
+  sfxVolume: 1
 --- !u!4 &1856563773
 Transform:
   m_ObjectHideFlags: 0

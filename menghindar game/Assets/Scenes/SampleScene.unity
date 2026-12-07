@@ -847,6 +847,7 @@ MonoBehaviour:
   finalTimeText: {fileID: 117826476}
   deathDelay: 0.9
   mainMenuSceneName: MainMenu
+  gameOverAudioDelay: 0.25
 --- !u!4 &510843070
 Transform:
   m_ObjectHideFlags: 0
@@ -1325,6 +1326,7 @@ GameObject:
   - component: {fileID: 665493240}
   - component: {fileID: 665493239}
   - component: {fileID: 665493238}
+  - component: {fileID: 665493242}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -1418,6 +1420,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 665493236}
   m_CullTransparentMesh: 1
+--- !u!95 &665493242
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 665493236}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &725898354
 GameObject:
   m_ObjectHideFlags: 0
@@ -1474,7 +1498,7 @@ MonoBehaviour:
   hoverScale: 1.1
   pressScale: 0.9
   pressColor: {r: 0.40392157, g: 0.40392157, b: 0.40392157, a: 1}
-  smooth: 100
+  smooth: 150
 --- !u!114 &725898357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1700,11 +1724,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da4c13c47d1255d4aae1f9d24a191882, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
-  bgmClip: {fileID: 0}
-  explosionClip: {fileID: 0}
-  clickClip: {fileID: 0}
-  bgmVolume: 0.4
-  sfxVolume: 0.8
+  bgmClip: {fileID: 8300000, guid: 7ebde049ceb7cd044bf918c2d3327f89, type: 3}
+  explosionClip: {fileID: 8300000, guid: ca8c79cb2b4f2034185d87106b022cdd, type: 3}
+  clickClip: {fileID: 8300000, guid: 577ade0fca399c34f89121bda0c38132, type: 3}
+  gameOverClip: {fileID: 8300000, guid: 4cb9c103955b35442b5d55fcc7362d50, type: 3}
+  bgmVolume: 0.5
+  sfxVolume: 1
 --- !u!4 &856483724
 Transform:
   m_ObjectHideFlags: 0
@@ -2234,7 +2259,7 @@ MonoBehaviour:
   hoverScale: 1.1
   pressScale: 0.9
   pressColor: {r: 0.40392157, g: 0.40392157, b: 0.40392157, a: 1}
-  smooth: 100
+  smooth: 150
 --- !u!114 &1387248090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2318,7 +2343,7 @@ MonoBehaviour:
   hoverScale: 1.1
   pressScale: 0.9
   pressColor: {r: 0.40392157, g: 0.40392157, b: 0.40392157, a: 1}
-  smooth: 100
+  smooth: 150
 --- !u!114 &1737158681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2820,7 +2845,7 @@ MonoBehaviour:
   hoverScale: 1.1
   pressScale: 0.9
   pressColor: {r: 0.4037736, g: 0.4037736, b: 0.4037736, a: 1}
-  smooth: 100
+  smooth: 150
 --- !u!114 &2048031863
 MonoBehaviour:
   m_ObjectHideFlags: 0

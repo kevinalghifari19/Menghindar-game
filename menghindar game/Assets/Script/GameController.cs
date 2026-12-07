@@ -10,7 +10,8 @@ public class GameController : MonoBehaviour
     public TMP_Text timerText;         // HUD "00:00"
     public TMP_Text finalTimeText;     // angka "00:00" di panel
     public float deathDelay = 0.9f;
-    public string mainMenuSceneName = "SampleScene"; // ganti "MainMenu" setelah §8
+    public string mainMenuSceneName = "MainMenu"; 
+    public float gameOverAudioDelay = 0.25f; // jeda setelah mati sebelum sting bunyi
 
     private float timer;
     private bool isGameRunning = true;
@@ -33,7 +34,6 @@ public class GameController : MonoBehaviour
         if (timerText != null) timerText.text = FormatTime(timer);
     }
 
-    // Format 00:00 (menit:detik), tanpa teks tambahan
     string FormatTime(float t)
     {
         int total = Mathf.FloorToInt(t);
@@ -51,25 +51,28 @@ public class GameController : MonoBehaviour
 
     IEnumerator ShowGameOver()
     {
-        yield return new WaitForSecondsRealtime(deathDelay);
+        yield return new WaitForSecondsRealtime(gameOverAudioDelay);            // sepersekian detik setelah mati, sting game over masuk
+
+        if (SoundManager.Instance != null) SoundManager.Instance.PlayGameOver();
+
+        yield return new WaitForSecondsRealtime(Mathf.Max(0f, deathDelay - gameOverAudioDelay));    // sisa waktu sampai panel muncul
         Time.timeScale = 0f;
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
     }
 
     public void RetryClicked()
     {
-        Time.timeScale = 1f;
         string target = SceneManager.GetActiveScene().name;
         if (SceneTransition.Instance != null) SceneTransition.Instance.LoadScene(target);
-        else SceneManager.LoadScene(target);
+        else { Time.timeScale = 1f; SceneManager.LoadScene(target); }
     }
 
     public void MainMenuClicked()
     {
-        Time.timeScale = 1f;
         if (SceneTransition.Instance != null) SceneTransition.Instance.LoadScene(mainMenuSceneName);
-        else SceneManager.LoadScene(mainMenuSceneName);
+        else { Time.timeScale = 1f; SceneManager.LoadScene(mainMenuSceneName); }
     }
+    
 
     void OnDestroy()
     {

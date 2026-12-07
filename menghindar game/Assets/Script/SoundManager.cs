@@ -7,6 +7,7 @@ public class SoundManager : MonoBehaviour
     public AudioClip bgmClip;
     public AudioClip explosionClip;
     public AudioClip clickClip;
+    public AudioClip gameOverClip; 
     [Range(0f, 1f)] public float bgmVolume = 0.4f;
     [Range(0f, 1f)] public float sfxVolume = 0.8f;
 
@@ -17,7 +18,7 @@ public class SoundManager : MonoBehaviour
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
-        DontDestroyOnLoad(gameObject); // BGM tidak putus saat retry/pindah scene
+        DontDestroyOnLoad(gameObject);
 
         bgmSource = gameObject.AddComponent<AudioSource>();
         bgmSource.loop = true;
@@ -35,6 +36,7 @@ public class SoundManager : MonoBehaviour
             bgmSource.clip = bgmClip;
             bgmSource.Play();
         }
+
     }
 
     public void PlayExplosion()
@@ -45,5 +47,10 @@ public class SoundManager : MonoBehaviour
     public void PlayClick()
     {
         if (clickClip != null) sfxSource.PlayOneShot(clickClip, sfxVolume);
+    }
+
+    public void PlayGameOver()
+    {
+        if (gameOverClip != null) sfxSource.PlayOneShot(gameOverClip, sfxVolume);
     }
 }

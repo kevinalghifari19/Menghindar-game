@@ -22,8 +22,7 @@ public class SceneTransition : MonoBehaviour
 
     void Start()
     {
-        // Fade in dari hitam saat game pertama kali dibuka
-        group.alpha = 1f;
+        group.alpha = 1f;         // Fade in dari hitam saat game pertama kali dibuka
         StartCoroutine(Fade(0f));
     }
 

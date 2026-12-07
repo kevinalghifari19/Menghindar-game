@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class FallingObject : MonoBehaviour
 {
-    public GameObject impactPrefab; // isi: prefab ExplosionVFX (ledakan kecil di tanah)
+    public GameObject impactPrefab; // prefab ExplosionVFX (untuk ledakan kecil di tanah)
 
     private float spinSpeed;
     private float killY;
@@ -24,7 +24,6 @@ public class FallingObject : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            // Ledakan + SFX saat kena player diurus PlayerController (§1)
             Destroy(gameObject);
         }
         else if (collision.gameObject.CompareTag("Platform"))
@@ -32,7 +31,7 @@ public class FallingObject : MonoBehaviour
             if (impactPrefab != null)
             {
                 GameObject fx = Instantiate(impactPrefab, transform.position, Quaternion.identity);
-                fx.transform.localScale = Vector3.one * 0.5f; // versi kecil, tanpa suara
+                fx.transform.localScale = Vector3.one * 0.5f; // versi kecil tanpa suara
             }
             Destroy(gameObject);
         }
