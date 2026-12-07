@@ -40,15 +40,11 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-    public void MainMenuButton()
+   public void MainMenuButton()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
+        if (SceneTransition.Instance != null) SceneTransition.Instance.LoadScene(mainMenuSceneName);
+        else SceneManager.LoadScene(mainMenuSceneName);
     }
 
-    public void ExitButton()
-    {
-        Time.timeScale = 1f;
-        Application.Quit();
-    }
 }

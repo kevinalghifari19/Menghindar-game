@@ -59,13 +59,16 @@ public class GameController : MonoBehaviour
     public void RetryClicked()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        string target = SceneManager.GetActiveScene().name;
+        if (SceneTransition.Instance != null) SceneTransition.Instance.LoadScene(target);
+        else SceneManager.LoadScene(target);
     }
 
     public void MainMenuClicked()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
+        if (SceneTransition.Instance != null) SceneTransition.Instance.LoadScene(mainMenuSceneName);
+        else SceneManager.LoadScene(mainMenuSceneName);
     }
 
     void OnDestroy()
