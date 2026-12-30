@@ -39,7 +39,11 @@ public class UIButtonFeel : MonoBehaviour,
             image.color = Color.Lerp(image.color, pressed ? pressColor : baseColor, k);
     }
 
-    public void OnPointerEnter(PointerEventData e) { hovered = true; }
+    public void OnPointerEnter(PointerEventData e)
+    {
+        hovered = true;
+        if (SoundManager.Instance != null) SoundManager.Instance.PlayHover();
+    }
     public void OnPointerExit(PointerEventData e) { hovered = false; pressed = false; }
     public void OnPointerDown(PointerEventData e) { pressed = true; }
     public void OnPointerUp(PointerEventData e) { pressed = false; }

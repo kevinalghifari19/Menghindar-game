@@ -984,8 +984,9 @@ MonoBehaviour:
   bgmClip: {fileID: 8300000, guid: 20caa848dcfb23b4c8b341c676fe600b, type: 3}
   explosionClip: {fileID: 8300000, guid: ca8c79cb2b4f2034185d87106b022cdd, type: 3}
   clickClip: {fileID: 8300000, guid: 577ade0fca399c34f89121bda0c38132, type: 3}
+  hoverClip: {fileID: 8300000, guid: 7eeac3357e0a3ab4fadb42c0fc43dc6d, type: 3}
   gameOverClip: {fileID: 8300000, guid: 4cb9c103955b35442b5d55fcc7362d50, type: 3}
-  bgmVolume: 0.5
+  bgmVolume: 0.19999999
   sfxVolume: 1
 --- !u!4 &1856563773
 Transform:
